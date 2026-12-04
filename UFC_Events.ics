@@ -494,7 +494,7 @@ DTSTART:20261213T020000Z
 DURATION:PT3H
 SUMMARY:UFC 335: Oliveira vs Lopes
 DESCRIPTION:UFC 335: Oliveira vs Lopes\nType: Numbered event\nFirst bout: 2
- 2:00 UTC (4h00m before main card)\nVenue: T-Mobile Arena\, Las Vegas\, NV\
+ 1:00 UTC (5h00m before main card)\nVenue: T-Mobile Arena\, Las Vegas\, NV\
  nhttps://www.espn.com/mma/fightcenter/_/id/600061401
 LOCATION:Las Vegas\, NV
 END:VEVENT
@@ -532,10 +532,10 @@ BEGIN:VEVENT
 UID:ufc-600062700@pasosalcostado.github.io
 DTSTART:20261205T180000Z
 DURATION:PT3H
-SUMMARY:PFN 30: Adesanya vs Magomedov
-DESCRIPTION:UFC Fight Night: Adesanya vs Magomedov\nParamount Fight Night 3
- 0\nFirst bout: 15:00 UTC (3h00m before main card)\nVenue: ANB Arena\, Riya
- dh\, Saudi Arabia\nhttps://www.espn.com/mma/fightcenter/_/id/600062700
+SUMMARY:PFN 30: Adesanya vs Kopylov
+DESCRIPTION:UFC Fight Night: Adesanya vs Kopylov\nParamount Fight Night 30\
+ nFirst bout: 15:00 UTC (3h00m before main card)\nVenue: ANB Arena\, Riyadh
+ \, Saudi Arabia\nhttps://www.espn.com/mma/fightcenter/_/id/600062700
 LOCATION:Riyadh\, Saudi Arabia
 END:VEVENT
 BEGIN:VEVENT
