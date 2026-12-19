@@ -228,3 +228,91 @@ def test_main_saves_the_ledger_before_publishing_the_calendar(tmp_path, monkeypa
     # would be vacuous.
     assert len(order) == 2
     assert order == ["ledger", "calendar"]
+
+
+def next_season_payload():
+    return {"events": [{
+        "id": "next-season-fixture",
+        "name": "UFC Fight Night: January fixture",
+        "competitions": [{"date": "2027-01-17T01:00Z"}],
+    }]}
+
+
+def test_december_fetches_both_seasons_and_preserves_frozen_entries(monkeypatch):
+    from src.build import _build_events, load_seasons
+    from src.merge import vevent_start
+
+    previous, old_ledger = build_calendar(payload(), {}, calendar([]), date(2026, 8, 6))
+    today = date(2026, 12, 18)
+    calls = []
+    upcoming = next_season_payload()
+    # ESPN may expose the same ID in overlapping season responses.
+    current = payload()
+    current["events"].extend(upcoming["events"])
+
+    def fetch(year):
+        calls.append(year)
+        return {2026: current, 2027: upcoming}[year]
+
+    monkeypatch.setattr("src.build.fetch_season", fetch)
+    events = load_seasons(today, previous)
+    data, ledger = _build_events(events, old_ledger, previous, today)
+    blocks = split_vevents(data)
+    assert calls == [2026, 2027]
+    assert sum(event.espn_id == "next-season-fixture" for event in events) == 1
+    assert "DTSTART:20270117T010000Z" in blocks["ufc-next-season-fixture@pasosalcostado.github.io"]
+    assert {key: ledger[key] for key in old_ledger} == old_ledger
+    for uid, block in split_vevents(previous).items():
+        if vevent_start(block) < today:
+            assert blocks[uid] == block
+
+    # A real January run no longer receives 2026, but does keep past entries
+    # and the same UID and number assigned in December.
+    calls.clear()
+    monkeypatch.setattr("src.build.fetch_season",
+                        lambda year: {2027: upcoming, 2028: {"events": []}}[year])
+    january = date(2027, 1, 1)
+    after, after_ledger = _build_events(load_seasons(january, data), ledger, data, january)
+    assert after == data
+    assert after_ledger == ledger
+
+
+def test_empty_next_season_does_not_erase_announced_events(monkeypatch):
+    from src.build import _build_events, load_seasons
+    from src.espn import parse_events
+
+    today = date(2026, 12, 18)
+    monkeypatch.setattr("src.build.fetch_season",
+                        lambda year: payload() if year == 2026 else {"events": []})
+    assert load_seasons(today, calendar([])) == parse_events(payload())
+
+    old, ledger = build_calendar(payload(), {}, calendar([]), today)
+    published, _ = _build_events(
+        parse_events(payload()) + parse_events(next_season_payload()), ledger, old, today)
+    with pytest.raises(EspnDataError, match="published season 2027"):
+        load_seasons(today, published)
+
+
+def test_next_season_failure_keeps_current_publication(monkeypatch, tmp_path):
+    from datetime import datetime, timezone
+
+    class DecemberClock:
+        @staticmethod
+        def now(tz):
+            return datetime(2026, 12, 18, tzinfo=timezone.utc)
+
+    def fetch(year):
+        if year == 2027:
+            raise EspnDataError("2027 unavailable")
+        return payload()
+
+    monkeypatch.setattr("src.build.datetime", DecemberClock)
+    monkeypatch.setattr("src.build.fetch_season", fetch)
+    output = tmp_path / "calendar.ics"
+    ledger = tmp_path / "ledger.json"
+    output.write_bytes(b"last-good-calendar")
+    ledger.write_bytes(b"{}")
+    with pytest.raises(EspnDataError, match="2027 unavailable"):
+        main(["--output", str(output), "--ledger", str(ledger)])
+    assert output.read_bytes() == b"last-good-calendar"
+    assert ledger.read_bytes() == b"{}"

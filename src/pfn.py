@@ -3,8 +3,8 @@
 
 ESPN does not publish these numbers; they are derived by counting Fight Nights
 chronologically. Counting from scratch on every build would be wrong: ESPN's
-payload covers only the current season, so after rollover there is nothing
-left to count from, and a card that has already happened must never change
+payloads cover only the seasons requested, so after rollover older seasons
+can no longer be recounted, and a card that has already happened must never change
 number -- Roger puts these numbers on invoices.
 
 So the rule is split by whether the card has happened yet:

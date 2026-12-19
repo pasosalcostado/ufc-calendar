@@ -13,9 +13,10 @@ from pathlib import Path
 
 from src.classify import classify
 from src.countdown import countdown_date, countdown_summary
-from src.espn import fetch_season, parse_events
+from src.espn import EspnDataError, fetch_season, parse_events
 from src.ics import all_day_vevent, calendar, timed_vevent
-from src.merge import merge_past, split_vevents
+from src.merge import merge_past, split_vevents, vevent_start
+from src.models import Event
 from src.pfn import assert_anchor, assign, load_ledger, save_ledger
 from src.titles import description, summary
 
@@ -31,7 +32,32 @@ class ValidationError(Exception):
 
 def build_calendar(payload: dict, ledger: dict[str, int], existing: bytes,
                    today: date) -> tuple[bytes, dict[str, int]]:
-    events = parse_events(payload)
+    return _build_events(parse_events(payload), ledger, existing, today)
+
+
+def load_seasons(today: date, existing: bytes) -> list[Event]:
+    current = parse_events(fetch_season(today.year))
+    next_year = today.year + 1
+    upcoming = fetch_season(next_year)
+    if upcoming.get("events") == []:
+        # A season not yet announced is normal; an empty response after
+        # publishing that season is not permission to delete those entries.
+        if any(vevent_start(block).year >= next_year
+               for block in split_vevents(existing).values()):
+            raise EspnDataError(f"ESPN returned no events for published season {next_year}")
+        return current
+
+    # A missing/malformed event list, or a season with no usable times, is
+    # not equivalent to an explicitly empty season. Let the parser fail
+    # closed rather than publishing a partial feed. Keep stable ESPN IDs
+    # when an event is returned in both seasons.
+    by_id = {event.espn_id: event for event in current}
+    by_id.update((event.espn_id, event) for event in parse_events(upcoming))
+    return list(by_id.values())
+
+
+def _build_events(events: list[Event], ledger: dict[str, int], existing: bytes,
+                  today: date) -> tuple[bytes, dict[str, int]]:
     updated_ledger = assign(ledger, events, today)
     assert_anchor(updated_ledger)
 
@@ -101,11 +127,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     now = datetime.now(timezone.utc)
-    payload = fetch_season(now.year)
     ledger = {} if args.renumber else load_ledger(args.ledger)
     existing = args.output.read_bytes() if args.output.exists() else calendar([])
 
-    data, updated = build_calendar(payload, ledger, existing, today=now.date())
+    events = load_seasons(now.date(), existing)
+    data, updated = _build_events(events, ledger, existing, today=now.date())
     validate(data)
 
     # Ledger first, calendar second. The two directions of drift are NOT

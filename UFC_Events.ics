@@ -529,6 +529,36 @@ DESCRIPTION:UFC Fight Night: Procházka vs Stirling\nParamount Fight Night
 LOCATION:Doha\, Qatar
 END:VEVENT
 BEGIN:VEVENT
+UID:ufc-600062191@pasosalcostado.github.io
+DTSTART:20270131T020000Z
+DURATION:PT3H
+SUMMARY:UFC 336: Van vs Kape
+DESCRIPTION:UFC 336: Van vs Kape\nType: Numbered event\nFirst bout: 00:00 U
+ TC (2h00m before main card)\nVenue: Scotiabank Arena\, Toronto\, ON\nhttps
+ ://www.espn.com/mma/fightcenter/_/id/600062191
+LOCATION:Toronto\, ON
+END:VEVENT
+BEGIN:VEVENT
+UID:ufc-600062420@pasosalcostado.github.io
+DTSTART:20270206T220000Z
+DURATION:PT3H
+SUMMARY:PFN 33: Salkilld vs Saint Denis
+DESCRIPTION:UFC Fight Night: Salkilld vs Saint Denis\nParamount Fight Night
+  33\nFirst bout: 19:00 UTC (3h00m before main card)\nVenue: Afterpay Arena
+ \, Sydney\, NSW\nhttps://www.espn.com/mma/fightcenter/_/id/600062420
+LOCATION:Sydney\, NSW
+END:VEVENT
+BEGIN:VEVENT
+UID:ufc-600062421@pasosalcostado.github.io
+DTSTART:20270117T010000Z
+DURATION:PT3H
+SUMMARY:PFN 31: Rodriguez vs Garcia
+DESCRIPTION:UFC Fight Night: Rodriguez vs Garcia\nParamount Fight Night 31\
+ nFirst bout: 22:00 UTC (3h00m before main card)\nVenue: American Airlines 
+ Center\, Dallas\, TX\nhttps://www.espn.com/mma/fightcenter/_/id/600062421
+LOCATION:Dallas\, TX
+END:VEVENT
+BEGIN:VEVENT
 UID:ufc-600062700@pasosalcostado.github.io
 DTSTART:20261205T180000Z
 DURATION:PT3H
@@ -537,6 +567,66 @@ DESCRIPTION:UFC Fight Night: Adesanya vs Kopylov\nParamount Fight Night 30\
  nFirst bout: 14:50 UTC (3h10m before main card)\nVenue: ANB Arena\, Riyadh
  \, Saudi Arabia\nhttps://www.espn.com/mma/fightcenter/_/id/600062700
 LOCATION:Riyadh\, Saudi Arabia
+END:VEVENT
+BEGIN:VEVENT
+UID:ufc-600062900@pasosalcostado.github.io
+DTSTART:20270124T010000Z
+DURATION:PT3H
+SUMMARY:PFN 32: Brady vs Bonfim
+DESCRIPTION:UFC Fight Night: Brady vs Bonfim\nParamount Fight Night 32\nFir
+ st bout: 22:00 UTC (3h00m before main card)\nVenue: Meta APEX\, Las Vegas\
+ , NV\nhttps://www.espn.com/mma/fightcenter/_/id/600062900
+LOCATION:Las Vegas\, NV
+END:VEVENT
+BEGIN:VEVENT
+UID:ufc-600062901@pasosalcostado.github.io
+DTSTART:20270214T010000Z
+DURATION:PT3H
+SUMMARY:PFN 34: Pyfer vs Nickal
+DESCRIPTION:UFC Fight Night: Pyfer vs Nickal\nParamount Fight Night 34\nFir
+ st bout: 22:00 UTC (3h00m before main card)\nVenue: Rocket Arena\, Clevela
+ nd\, OH\nhttps://www.espn.com/mma/fightcenter/_/id/600062901
+LOCATION:Cleveland\, OH
+END:VEVENT
+BEGIN:VEVENT
+UID:ufc-600062902@pasosalcostado.github.io
+DTSTART:20270221T020000Z
+DURATION:PT3H
+SUMMARY:UFC 337: Strickland vs Imavov 2
+DESCRIPTION:UFC 337: Strickland vs Imavov 2\nType: Numbered event\nFirst bo
+ ut: 22:00 UTC (4h00m before main card)\nVenue: Kia Center\, Orlando\, FL\n
+ https://www.espn.com/mma/fightcenter/_/id/600062902
+LOCATION:Orlando\, FL
+END:VEVENT
+BEGIN:VEVENT
+UID:ufc-600063620@pasosalcostado.github.io
+DTSTART:20270228T010000Z
+DURATION:PT3H
+SUMMARY:PFN 35: Vegas
+DESCRIPTION:UFC Fight Night: Vegas\nParamount Fight Night 35\nFirst bout: 2
+ 2:00 UTC (3h00m before main card)\nVenue: Meta APEX\, Las Vegas\, NV\nhttp
+ s://www.espn.com/mma/fightcenter/_/id/600063620
+LOCATION:Las Vegas\, NV
+END:VEVENT
+BEGIN:VEVENT
+UID:ufc-600063640@pasosalcostado.github.io
+DTSTART:20270327T150000Z
+DURATION:PT3H
+SUMMARY:PFN 37: Japan
+DESCRIPTION:UFC Fight Night: Japan\nParamount Fight Night 37\nFirst bout: 1
+ 2:00 UTC (3h00m before main card)\nVenue: IG Arena\, Nagoya\, Japan\nhttps
+ ://www.espn.com/mma/fightcenter/_/id/600063640
+LOCATION:Nagoya\, Japan
+END:VEVENT
+BEGIN:VEVENT
+UID:ufc-600063764@pasosalcostado.github.io
+DTSTART:20270320T200000Z
+DURATION:PT3H
+SUMMARY:PFN 36: London
+DESCRIPTION:UFC Fight Night: London\nParamount Fight Night 36\nFirst bout: 
+ 17:00 UTC (3h00m before main card)\nVenue: The O2\, London\, England\nhttp
+ s://www.espn.com/mma/fightcenter/_/id/600063764
+LOCATION:London\, England
 END:VEVENT
 BEGIN:VEVENT
 UID:ufc-countdown-600057024@pasosalcostado.github.io
@@ -663,5 +753,23 @@ SUMMARY:Countdown: UFC 335
 DESCRIPTION:UFC 335: Oliveira vs Lopes\nType: Numbered event\nFirst bout: 2
  2:00 UTC (4h00m before main card)\nVenue: T-Mobile Arena\, Las Vegas\, NV\
  nhttps://www.espn.com/mma/fightcenter/_/id/600061401
+END:VEVENT
+BEGIN:VEVENT
+UID:ufc-countdown-600062191@pasosalcostado.github.io
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Countdown: UFC 336
+DESCRIPTION:UFC 336: Van vs Kape\nType: Numbered event\nFirst bout: 00:00 U
+ TC (2h00m before main card)\nVenue: Scotiabank Arena\, Toronto\, ON\nhttps
+ ://www.espn.com/mma/fightcenter/_/id/600062191
+END:VEVENT
+BEGIN:VEVENT
+UID:ufc-countdown-600062902@pasosalcostado.github.io
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Countdown: UFC 337
+DESCRIPTION:UFC 337: Strickland vs Imavov 2\nType: Numbered event\nFirst bo
+ ut: 22:00 UTC (4h00m before main card)\nVenue: Kia Center\, Orlando\, FL\n
+ https://www.espn.com/mma/fightcenter/_/id/600062902
 END:VEVENT
 END:VCALENDAR

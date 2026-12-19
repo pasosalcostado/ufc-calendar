@@ -1,7 +1,7 @@
 # src/merge.py
 """Keep past events forever; let ESPN own the future.
 
-ESPN's payload covers only the current season. Because the published file is
+ESPN's payloads cover only the seasons requested. Because the published file is
 the complete desired state, an absent event is a deleted event -- so a naive
 rebuild in January would wipe the previous year from Roger's calendar in one
 refresh. Past entries are therefore carried forward verbatim.
