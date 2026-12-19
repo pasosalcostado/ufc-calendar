@@ -4,7 +4,8 @@ Auto-updated UFC events calendar, published as an iCalendar feed.
 
 **Subscribe:** `https://pasosalcostado.github.io/ufc-calendar/UFC_Events.ics`
 
-A GitHub Action rebuilds the feed daily from the ESPN MMA API. Events are keyed
+A GitHub Action rebuilds the feed daily from the current and next ESPN MMA
+seasons, so announced January cards appear before New Year. Events are keyed
 by ESPN event id, so a changed main event updates the existing entry rather than
 creating a duplicate.
 
