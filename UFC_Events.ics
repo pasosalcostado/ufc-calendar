@@ -612,8 +612,8 @@ BEGIN:VEVENT
 UID:ufc-600063640@pasosalcostado.github.io
 DTSTART:20270327T150000Z
 DURATION:PT3H
-SUMMARY:PFN 37: Japan
-DESCRIPTION:UFC Fight Night: Japan\nParamount Fight Night 37\nFirst bout: 1
+SUMMARY:PFN 38: Japan
+DESCRIPTION:UFC Fight Night: Japan\nParamount Fight Night 38\nFirst bout: 1
  2:00 UTC (3h00m before main card)\nVenue: IG Arena\, Nagoya\, Japan\nhttps
  ://www.espn.com/mma/fightcenter/_/id/600063640
 LOCATION:Nagoya\, Japan
@@ -622,11 +622,21 @@ BEGIN:VEVENT
 UID:ufc-600063764@pasosalcostado.github.io
 DTSTART:20270320T200000Z
 DURATION:PT3H
-SUMMARY:PFN 36: London
-DESCRIPTION:UFC Fight Night: London\nParamount Fight Night 36\nFirst bout: 
+SUMMARY:PFN 37: London
+DESCRIPTION:UFC Fight Night: London\nParamount Fight Night 37\nFirst bout: 
  17:00 UTC (3h00m before main card)\nVenue: The O2\, London\, England\nhttp
  s://www.espn.com/mma/fightcenter/_/id/600063764
 LOCATION:London\, England
+END:VEVENT
+BEGIN:VEVENT
+UID:ufc-600064100@pasosalcostado.github.io
+DTSTART:20270307T010000Z
+DURATION:PT3H
+SUMMARY:PFN 36: Vegas
+DESCRIPTION:UFC Fight Night: Vegas\nParamount Fight Night 36\nFirst bout: 2
+ 2:00 UTC (3h00m before main card)\nVenue: Meta APEX\, Las Vegas\, NV\nhttp
+ s://www.espn.com/mma/fightcenter/_/id/600064100
+LOCATION:Las Vegas\, NV
 END:VEVENT
 BEGIN:VEVENT
 UID:ufc-countdown-600057024@pasosalcostado.github.io
