@@ -530,11 +530,11 @@ LOCATION:Doha\, Qatar
 END:VEVENT
 BEGIN:VEVENT
 UID:ufc-600062191@pasosalcostado.github.io
-DTSTART:20270131T020000Z
+DTSTART:20270131T010000Z
 DURATION:PT3H
 SUMMARY:UFC 336: Van vs Kape
-DESCRIPTION:UFC 336: Van vs Kape\nType: Numbered event\nFirst bout: 00:00 U
- TC (2h00m before main card)\nVenue: Scotiabank Arena\, Toronto\, ON\nhttps
+DESCRIPTION:UFC 336: Van vs Kape\nType: Numbered event\nFirst bout: 21:00 U
+ TC (4h00m before main card)\nVenue: Scotiabank Arena\, Toronto\, ON\nhttps
  ://www.espn.com/mma/fightcenter/_/id/600062191
 LOCATION:Toronto\, ON
 END:VEVENT
@@ -590,11 +590,11 @@ LOCATION:Cleveland\, OH
 END:VEVENT
 BEGIN:VEVENT
 UID:ufc-600062902@pasosalcostado.github.io
-DTSTART:20270221T020000Z
+DTSTART:20270221T010000Z
 DURATION:PT3H
 SUMMARY:UFC 337: Strickland vs Imavov 2
 DESCRIPTION:UFC 337: Strickland vs Imavov 2\nType: Numbered event\nFirst bo
- ut: 22:00 UTC (4h00m before main card)\nVenue: Kia Center\, Orlando\, FL\n
+ ut: 21:00 UTC (4h00m before main card)\nVenue: Kia Center\, Orlando\, FL\n
  https://www.espn.com/mma/fightcenter/_/id/600062902
 LOCATION:Orlando\, FL
 END:VEVENT
@@ -602,10 +602,10 @@ BEGIN:VEVENT
 UID:ufc-600063620@pasosalcostado.github.io
 DTSTART:20270228T010000Z
 DURATION:PT3H
-SUMMARY:PFN 35: Vegas
-DESCRIPTION:UFC Fight Night: Vegas\nParamount Fight Night 35\nFirst bout: 2
- 2:00 UTC (3h00m before main card)\nVenue: Meta APEX\, Las Vegas\, NV\nhttp
- s://www.espn.com/mma/fightcenter/_/id/600063620
+SUMMARY:PFN 35: Fiziev vs Ribovics
+DESCRIPTION:UFC Fight Night: Fiziev vs Ribovics\nParamount Fight Night 35\n
+ First bout: 22:00 UTC (3h00m before main card)\nVenue: Meta APEX\, Las Veg
+ as\, NV\nhttps://www.espn.com/mma/fightcenter/_/id/600063620
 LOCATION:Las Vegas\, NV
 END:VEVENT
 BEGIN:VEVENT
@@ -769,8 +769,8 @@ UID:ufc-countdown-600062191@pasosalcostado.github.io
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Countdown: UFC 336
-DESCRIPTION:UFC 336: Van vs Kape\nType: Numbered event\nFirst bout: 00:00 U
- TC (2h00m before main card)\nVenue: Scotiabank Arena\, Toronto\, ON\nhttps
+DESCRIPTION:UFC 336: Van vs Kape\nType: Numbered event\nFirst bout: 21:00 U
+ TC (4h00m before main card)\nVenue: Scotiabank Arena\, Toronto\, ON\nhttps
  ://www.espn.com/mma/fightcenter/_/id/600062191
 END:VEVENT
 BEGIN:VEVENT
@@ -779,7 +779,7 @@ DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Countdown: UFC 337
 DESCRIPTION:UFC 337: Strickland vs Imavov 2\nType: Numbered event\nFirst bo
- ut: 22:00 UTC (4h00m before main card)\nVenue: Kia Center\, Orlando\, FL\n
+ ut: 21:00 UTC (4h00m before main card)\nVenue: Kia Center\, Orlando\, FL\n
  https://www.espn.com/mma/fightcenter/_/id/600062902
 END:VEVENT
 END:VCALENDAR
